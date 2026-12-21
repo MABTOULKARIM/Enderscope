@@ -1,41 +1,57 @@
 # EnderScope
 
-Microscope automatisé construit sur une imprimante 3D Ender 3, piloté par un Raspberry Pi.
+Microscope automatisé construit sur une imprimante 3D Ender 3, piloté par un Raspberry Pi avec une interface tactile.
+
+Projet de MABTOUL Karim et BCHIR Mohamed Yassine, Master 2 EEA, Université de Haute-Alsace (IRIMAS / ENSISA).
 
 ## Fichiers
 
 | Fichier | Rôle |
 |---|---|
-| `IHM.py` | Interface tactile (écran 7", 800x480) : pilotage des axes X/Y/Z/E, aperçu caméra, photos, lancement des scans |
-| `scan_puits_timelapse1.py` | Scan automatique de plaques de 6, 24 ou 96 puits, avec autofocus et time-lapse |
+| `IHM.py` | Interface tactile (écran 7", 800x480) : pilotage, scans, galerie |
+| `scan_puits.py` | Scan de plaques de 6, 24 ou 96 puits (autofocus et time-lapse) |
+| `scan_lame_stitching.py` | Scan d'une lame et assemblage des images en mosaïque |
+| `installer_icone.sh` | Crée l'icône EnderScope sur le bureau du Raspberry Pi |
+| `icone.png` | Image de l'icône |
+| `MANUEL_DUTILISATION_ENDERSCOPE_2026-12-12.pdf` | Manuel d'utilisation complet |
 
-`IHM.py` lance les scans par leur nom de fichier. Il attend, dans le même dossier :
-
-- `scan_puits_timelapse.py` (présent ici sous le nom `scan_puits_timelapse1.py`)
-- `scan_lame_stitching.py` (pas encore dans ce dépôt)
+Les fichiers `.py`, `installer_icone.sh` et `icone.png` doivent rester dans le même dossier.
 
 ## Matériel
 
-- Raspberry Pi avec une caméra compatible Picamera2
-- Imprimante Ender 3 reliée en USB (port par défaut : `/dev/ttyUSB0`, 115200 bauds)
+- Raspberry Pi 4 et sa caméra
+- Imprimante Ender 3 reliée en USB (`/dev/ttyUSB0`, 115200 bauds)
 - Écran tactile 7"
 
-## Dépendances
+## Installation
 
-Python 3 avec `pygame`, `pyserial`, `picamera2`, `opencv-python` et `numpy`.
+```bash
+sudo apt update
+sudo apt install python3-pygame python3-serial python3-opencv python3-numpy python3-picamera2
+sudo usermod -aG dialout $USER
+```
+
+Redémarrer le Raspberry Pi, puis, depuis le dossier du projet :
+
+```bash
+bash installer_icone.sh
+```
 
 ## Utilisation
 
-Interface tactile (le port est facultatif) :
+Double-cliquer sur l'icône EnderScope, ou lancer :
 
 ```bash
-python3 IHM.py /dev/ttyUSB0
+python3 IHM.py
 ```
 
-Scan seul :
+**Attention :** pendant le Home G28, la caméra descend jusqu'en bas. Retirer d'abord la lame ou la plaque.
+
+Un scan peut aussi se lancer seul :
 
 ```bash
-python3 scan_puits_timelapse1.py --puits 24 --cycles 2 --intervalle 15 --port /dev/ttyUSB0
+python3 scan_puits.py --puits 24 --cycles 2 --intervalle 15
+python3 scan_lame_stitching.py --images 5
 ```
 
-`--intervalle` est en minutes. Les images sont enregistrées dans `~/BCHIR_MABTOUL/EnderScope_images`.
+Les images sont enregistrées dans le sous-dossier `EnderScope_images`. Les détails sont dans le manuel PDF.
