@@ -1,57 +1,59 @@
 # EnderScope
 
-Microscope automatisé construit sur une imprimante 3D Ender 3, piloté par un Raspberry Pi avec une interface tactile.
+**Une imprimante 3D Ender 3 transformée en microscope automatisé, piloté par un Raspberry Pi et une interface tactile.**
 
-Projet de MABTOUL Karim et BCHIR Mohamed Yassine, Master 2 EEA, Université de Haute-Alsace (IRIMAS / ENSISA).
+La machine se place au-dessus de chaque échantillon, fait la mise au point toute seule, prend les photos et peut les assembler en une seule grande image.
 
-## Fichiers
+<p align="center">
+  <img src="images/machine_en_scan.gif" alt="La machine en train de scanner un circuit imprimé" width="300">
+</p>
+
+`Python` · `OpenCV` · `G-code` · `Raspberry Pi` · `Picamera2` · `Pygame` · `Liaison série`
+
+## Ce que fait la machine
+
+- **Autofocus par vision :** la caméra descend en filmant et garde l'image la plus nette.
+- **Scan de plaques de 6, 24 ou 96 puits :** un ou plusieurs passages, pour suivre des échantillons dans le temps.
+- **Scan de surface et mosaïque :** les photos prises côte à côte sont assemblées automatiquement.
+- **Interface tactile :** pilotage des axes, lancement des scans, galerie et arrêt d'urgence.
+
+## Résultats
+
+### Un circuit imprimé reconstitué à partir de plusieurs photos
+
+![Mosaïque d'un circuit imprimé](images/mosaique_carte_pcb.jpg)
+
+### Quatre puits d'une plaque de 96, avec mise au point automatique
+
+![Images de quatre puits](images/puits_autofocus.jpg)
+
+### Détail d'une carte ESP32
+
+![Soudures d'une carte ESP32](images/detail_esp32.jpg)
+
+## Vidéos (accélérées 4 fois)
+
+- [Scan d'un circuit imprimé](videos/scan_carte_pcb_x4.mp4)
+- [Scan d'une carte ESP32](videos/scan_carte_esp32_x4.mp4)
+- [Scan de 4 puits d'une plaque de 96](videos/scan_plaque_96_puits_x4.mp4)
+
+## Interface tactile
+
+| Pilotage | Scan |
+|---|---|
+| ![Onglet Pilotage](images/interface_pilotage.png) | ![Onglet Scan](images/interface_scan.png) |
+
+## Le code
 
 | Fichier | Rôle |
 |---|---|
-| `IHM.py` | Interface tactile (écran 7", 800x480) : pilotage, scans, galerie |
-| `scan_puits.py` | Scan de plaques de 6, 24 ou 96 puits (autofocus et time-lapse) |
-| `scan_lame_stitching.py` | Scan d'une lame et assemblage des images en mosaïque |
-| `installer_icone.sh` | Crée l'icône EnderScope sur le bureau du Raspberry Pi |
-| `icone.png` | Image de l'icône |
-| `MANUEL_DUTILISATION_ENDERSCOPE_2026-12-12.pdf` | Manuel d'utilisation complet |
+| [`IHM.py`](IHM.py) | Interface tactile et pilotage de la machine |
+| [`scan_puits.py`](scan_puits.py) | Scan des plaques à puits et autofocus |
+| [`scan_lame_stitching.py`](scan_lame_stitching.py) | Scan de surface et assemblage de la mosaïque |
+| [`installer_icone.sh`](installer_icone.sh) | Icône de lancement sur le bureau du Raspberry Pi |
 
-Les fichiers `.py`, `installer_icone.sh` et `icone.png` doivent rester dans le même dossier.
+L'installation et l'utilisation sont expliquées dans le [manuel (PDF)](MANUEL_DUTILISATION_ENDERSCOPE_2026-12-12.pdf).
 
-## Matériel
+## Auteurs
 
-- Raspberry Pi 4 et sa caméra
-- Imprimante Ender 3 reliée en USB (`/dev/ttyUSB0`, 115200 bauds)
-- Écran tactile 7"
-
-## Installation
-
-```bash
-sudo apt update
-sudo apt install python3-pygame python3-serial python3-opencv python3-numpy python3-picamera2
-sudo usermod -aG dialout $USER
-```
-
-Redémarrer le Raspberry Pi, puis, depuis le dossier du projet :
-
-```bash
-bash installer_icone.sh
-```
-
-## Utilisation
-
-Double-cliquer sur l'icône EnderScope, ou lancer :
-
-```bash
-python3 IHM.py
-```
-
-**Attention :** pendant le Home G28, la caméra descend jusqu'en bas. Retirer d'abord la lame ou la plaque.
-
-Un scan peut aussi se lancer seul :
-
-```bash
-python3 scan_puits.py --puits 24 --cycles 2 --intervalle 15
-python3 scan_lame_stitching.py --images 5
-```
-
-Les images sont enregistrées dans le sous-dossier `EnderScope_images`. Les détails sont dans le manuel PDF.
+Karim MABTOUL et Mohamed Yassine BCHIR, Master 2 EEA, Université de Haute-Alsace (IRIMAS / ENSISA).
