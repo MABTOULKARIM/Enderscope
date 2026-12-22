@@ -31,11 +31,13 @@ La machine se place au-dessus de chaque échantillon, fait la mise au point tout
 
 ![Soudures d'une carte ESP32](images/detail_esp32.jpg)
 
-## Vidéos (accélérées 4 fois)
+## La machine en action
 
-- [Scan d'un circuit imprimé](videos/scan_carte_pcb_x4.mp4)
-- [Scan d'une carte ESP32](videos/scan_carte_esp32_x4.mp4)
-- [Scan de 4 puits d'une plaque de 96](videos/scan_plaque_96_puits_x4.mp4)
+| Scan d'une carte ESP32 | Scan de puits, puis résultat dans la galerie |
+|:---:|:---:|
+| <img src="images/video_carte_esp32.gif" alt="Scan d'une carte ESP32" width="250"> | <img src="images/video_plaque_96_puits.gif" alt="Scan de puits d'une plaque de 96" width="250"> |
+
+Extraits accélérés. Vidéos plus longues à télécharger (accélérées 4 fois) : [circuit imprimé](https://github.com/MABTOULKARIM/Enderscope/raw/main/videos/scan_carte_pcb_x4.mp4) · [carte ESP32](https://github.com/MABTOULKARIM/Enderscope/raw/main/videos/scan_carte_esp32_x4.mp4) · [plaque de 96 puits](https://github.com/MABTOULKARIM/Enderscope/raw/main/videos/scan_plaque_96_puits_x4.mp4)
 
 ## Interface tactile
 
